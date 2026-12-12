@@ -54,13 +54,21 @@ Juicebar reads batteries from several **sources**. When two of them see the same
 | **Compx** | Scyrox V8 and other mice built on the Compx chip | ✅ | ✅ | ✅ |
 | **Corsair Void** | Void Elite and headsets sharing its protocol | ✅ | ✅ | ✅ |
 | **Logitech HID++ 2.0** | Mice and keyboards on Unifying, Bolt, Lightspeed or cable | ✅ | via kernel | ✅ |
+| **Razer** | Wireless Razer mice and keyboards (dongle, dock or cable), no Synapse needed | ✅ | via OpenRazer | ✅ |
+| **Mouse & keyboard protocols** | Redragon (M913, M808, M686, M693, M690 Pro, M999), Fantech XD5, Glorious Model O/D Wireless, SteelSeries Aerox / Prime / Rival 3 Wireless, ATK / VGN / AJAZZ keyboards | ✅ | ✅ | ✅ |
+| **Headset protocols** | SteelSeries Arctis (1, 7, 9, 7+, Nova 3/5/7, Nova Pro), HyperX Cloud II / Alpha / Alpha 2 / Flight, Logitech G533 / G535 / G633 / G733 / G933 / PRO X, Astro A50, Corsair Void V2 / Virtuoso MAX / HS80 MAX, Sony INZONE H5 / H9 II, MCHOSE / ATK / VXE / Havit | ✅ | ✅ | ✅ |
+| **PlayStation controllers** | DualSense, DualSense Edge, DualShock 4 (USB and Bluetooth) | ✅ | ✅ | ✅ |
 | **[HeadsetControl](https://github.com/Sapd/HeadsetControl)** | SteelSeries, HyperX, Logitech G, Roccat, Audeze and more (when installed) | ✅ | ✅ | ✅ |
 | **Windows Bluetooth** | Anything Windows shows with a battery in Settings | ✅ | | |
+| **XInput** | Xbox and other XInput controllers (approximate level) | ✅ | | |
 | **UPower + OpenRazer** | Bluetooth devices, Logitech, game controllers, Razer | | ✅ | |
 | **system_profiler** | Bluetooth mice, keyboards, headsets and AirPods | | | ✅ |
+| **Standard HID battery** | Any brand whose device reports its battery with the standard HID usages | ✅ | via kernel | ✅ |
 
 > [!NOTE]
 > Compx and Corsair Void are verified on real hardware. The other sources follow the documented protocols and system APIs; reports from people who own those devices are very welcome.
+>
+> Many budget wireless mice and keyboards (Redragon and similar) use the chip maker's own protocol and need a source of their own. If yours isn't detected, open an issue with the *Diagnostics...* report attached.
 
 Lighting suites such as Aura Sync, RGB Fusion or iCUE control LEDs and don't report batteries. Juicebar runs happily alongside them; if a device can't be opened, another program is probably holding it exclusively.
 
@@ -235,7 +243,8 @@ Register it in `DeviceMonitor.AllSources()`, in priority order, and it appears i
 
 ## 🗺️ Roadmap
 
-- [ ] Native protocols for more brands (Razer on Windows, SteelSeries, HyperX)
+- [x] Native Razer protocol on Windows and macOS
+- [ ] Native protocols for more brands (SteelSeries, HyperX, Redragon chips)
 - [ ] iCUE SDK support for Corsair devices that iCUE holds exclusively
 - [ ] Notarized macOS builds
 - [ ] Smaller downloads (trimmed builds)
@@ -247,7 +256,7 @@ Juicebar is released under the [MIT License](LICENSE): use it, change it and sha
 
 ## 🙌 Credits
 
-Built with [Avalonia UI](https://avaloniaui.net/) and [HidSharp](https://www.zer7.com/software/hidsharp). Protocol knowledge owes a lot to [HeadsetControl](https://github.com/Sapd/HeadsetControl), [Solaar](https://github.com/pwr-Solaar/Solaar), [OpenRazer](https://openrazer.github.io/) and the Linux kernel's HID drivers. Sensor data on Windows can come from [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor).
+Built with [Avalonia UI](https://avaloniaui.net/) and [HidSharp](https://www.zer7.com/software/hidsharp). Protocol knowledge owes a lot to [HeadsetControl](https://github.com/Sapd/HeadsetControl), [Solaar](https://github.com/pwr-Solaar/Solaar), [OpenRazer](https://openrazer.github.io/), [BatteryHub](https://github.com/krisgfx9/Wireless-Device-Battery-Monitor), [rivalcfg](https://github.com/flozz/rivalcfg), [mouse_m908](https://github.com/dokutan/mouse_m908), [OpenMouse protocol docs](https://github.com/OpenMouse-Project/mouse-protocol), [mxw](https://github.com/korkje/mxw) and the Linux kernel's HID drivers. Only protocol facts (bytes and offsets) were taken from them; Juicebar's code is its own. Sensor data on Windows can come from [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor).
 
 ---
 

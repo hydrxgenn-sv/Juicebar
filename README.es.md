@@ -27,10 +27,16 @@ El idioma por defecto es inglés; el español se elige en *Settings > General > 
 | Compx | Scyrox V8 y otros ratones con chip Compx | todos | sí |
 | Corsair Void | Void Elite y modelos con el mismo protocolo | todos | sí (versión 1) |
 | Logitech HID++ 2.0 | ratones y teclados (Unifying, Bolt, Lightspeed, cable) | Windows, macOS | no |
+| Razer | ratones y teclados Razer inalámbricos (dongle, base o cable), sin Synapse | Windows, macOS | no |
+| Protocolos de ratón y teclado | Redragon (M913, M808, M686, M693, M690 Pro, M999), Fantech XD5, Glorious Model O/D Wireless, SteelSeries Aerox / Prime / Rival 3 Wireless, teclados ATK / VGN / AJAZZ | todos | no |
+| Protocolos de auriculares | SteelSeries Arctis, HyperX Cloud II / Alpha / Flight, Logitech G533 / G535 / G733 / G933 / PRO X, Astro A50, Corsair Void V2 / Virtuoso MAX / HS80 MAX, Sony INZONE, MCHOSE / ATK / VXE / Havit | todos | no |
+| Mandos PlayStation | DualSense, DualSense Edge, DualShock 4 (USB y Bluetooth) | todos | no |
 | HeadsetControl | auriculares SteelSeries, HyperX, Logitech G, Roccat, Audeze... si está instalado | todos | no |
 | Bluetooth de Windows | lo que Windows muestra con batería en Configuración | Windows | no |
+| XInput | mandos Xbox y compatibles (nivel aproximado) | Windows | no |
 | UPower y OpenRazer | Bluetooth, Logitech (kernel), mandos, Razer | Linux | no |
 | `system_profiler` | ratones, teclados, auriculares Bluetooth, AirPods | macOS | no |
+| Batería HID estándar | cualquier marca que informe la batería con los usos HID estándar | Windows, macOS | no |
 
 Aura Sync, RGB Fusion e iCUE controlan luces y no informan baterías; Juicebar puede funcionar al mismo tiempo. Si un dispositivo no se puede abrir, otro programa puede tenerlo en exclusiva.
 

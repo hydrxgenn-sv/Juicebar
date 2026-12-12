@@ -7,3 +7,32 @@
 # To support another receiver, add a line with its VID:PID (see "lsusb").
 KERNEL=="hidraw*", ATTRS{idVendor}=="3554", ATTRS{idProduct}=="f5f7", TAG+="uaccess"
 KERNEL=="hidraw*", ATTRS{idVendor}=="1b1c", ATTRS{idProduct}=="0a51", TAG+="uaccess"
+#
+# Mouse receivers read with vendor protocols. Keyboard receivers and receivers shared by many
+# products (such as 258A:002F) are left out on purpose.
+# Redragon / Fantech (Areson)
+KERNEL=="hidraw*", ATTRS{idVendor}=="25a7", ATTRS{idProduct}=="fa07|fa08|fa34|fa35|fa7b|fa7c", TAG+="uaccess"
+# Redragon M999 (Evision)
+KERNEL=="hidraw*", ATTRS{idVendor}=="320f", ATTRS{idProduct}=="226f", TAG+="uaccess"
+# Glorious Model O / D Wireless
+KERNEL=="hidraw*", ATTRS{idVendor}=="258a", ATTRS{idProduct}=="2011|2012|2013|2014|2022|2023|2024|2025|2033|2034|2036|201a", TAG+="uaccess"
+# SteelSeries Aerox, Prime and Rival 3 Wireless
+KERNEL=="hidraw*", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="183a|187a|1854|1842|184a|1838|1878|1852|1858|1840|1848|1830|1872", TAG+="uaccess"
+#
+# Headset receivers read with vendor protocols.
+# SteelSeries Arctis
+KERNEL=="hidraw*", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="12b3|12b6|12d7|12d5|1260|12ad|1252|1280|12c2|12e0|12e5", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="220e|2212|2216|2236|2202|22a1|227e|2206|2258|229e|22ad|223a|22a9|227a|22a4|22a5|220a|22a7|2298|2232|2253|2269|226d", TAG+="uaccess"
+# HyperX Cloud II / Alpha / Alpha 2 / Flight
+KERNEL=="hidraw*", ATTRS{idVendor}=="03f0", ATTRS{idProduct}=="0696|018b|098d|08be", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="0951", ATTRS{idProduct}=="16c4|1723", TAG+="uaccess"
+# Logitech G headsets and Astro A50
+KERNEL=="hidraw*", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="0a66|0ac4|0a5c|0a89|0a5b|0a87|0ab5|0afe|0b1f|0aa7|0aaa|0aba|0afb|0afc|0b1c", TAG+="uaccess"
+# Corsair Void Wireless V2, Virtuoso MAX, HS80 MAX
+KERNEL=="hidraw*", ATTRS{idVendor}=="1b1c", ATTRS{idProduct}=="2a08|2a02|0a97", TAG+="uaccess"
+# Sony INZONE H5 / H9 II
+KERNEL=="hidraw*", ATTRS{idVendor}=="054c", ATTRS{idProduct}=="0ebf|0fa8", TAG+="uaccess"
+# MCHOSE, ATK, VXE and Havit 2.4 GHz headsets
+KERNEL=="hidraw*", ATTRS{idVendor}=="3837", ATTRS{idProduct}=="6045|600a", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="373b", ATTRS{idProduct}=="1262|12d4|12d6", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="10d6", ATTRS{idProduct}=="0016|b011", TAG+="uaccess"

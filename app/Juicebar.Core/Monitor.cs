@@ -76,10 +76,16 @@ public sealed class DeviceMonitor
         new CompxSource(),
         new CorsairVoidSource(),
         new LogitechSource(),
+        new RazerSource(),
+        new VendorSource("Wireless mice and keyboards (vendor protocols)", MouseProtocols.All),
+        new VendorSource("Wireless headsets (vendor protocols)", HeadsetProtocols.All),
+        new VendorSource("Game controllers (PlayStation)", ControllerProtocols.All),
         new HeadsetControlSource(),
         new WindowsBluetoothSource(),
+        new XInputSource(),
         new LinuxSource(),
         new MacSource(),
+        new StandardHidSource(),   // last: generic, any device a specific source did not already claim
     };
 
     public DeviceMonitor()

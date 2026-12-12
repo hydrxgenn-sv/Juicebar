@@ -60,6 +60,9 @@ public static class Loc
         ["name_logitech"] = ("Logitech device", "Dispositivo Logitech"),
         ["name_logitech_slot"] = ("Logitech (receiver, slot {0})", "Logitech (receptor, ranura {0})"),
         ["name_bluetooth"] = ("Bluetooth device", "Dispositivo Bluetooth"),
+        ["name_razer"] = ("Razer device", "Dispositivo Razer"),
+        ["name_hid_device"] = ("Device {0}", "Dispositivo {0}"),
+        ["name_xinput"] = ("Xbox controller {0}", "Mando Xbox {0}"),
         ["name_headset"] = ("Headset", "Auriculares"),
 
         // ---- details window ----

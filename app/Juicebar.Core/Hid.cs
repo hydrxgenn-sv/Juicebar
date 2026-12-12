@@ -15,6 +15,8 @@ public sealed class HidCollection
     public string Product { get; init; } = "";
     public string Path => Device.DevicePath;
     public HashSet<ushort> UsagePages { get; } = new();
+    public HashSet<uint> Usages { get; } = new();          // top-level usages, (page << 16) | id
+    public ReportDescriptor? Descriptor { get; set; }
     public List<(byte Id, int Length)> Inputs { get; } = new();
     public List<(byte Id, int Length)> Outputs { get; } = new();
     public List<(byte Id, int Length)> Features { get; } = new();
@@ -23,6 +25,25 @@ public sealed class HidCollection
     public int MaxFeature { get; init; }
 
     public bool HasPage(ushort page) => UsagePages.Contains(page);
+    public bool HasUsage(ushort page, ushort usage) => Usages.Contains(((uint)page << 16) | usage);
+
+    // USB interface number (Windows paths carry "mi_XX"); -1 when unknown (Linux, macOS, single-interface devices).
+    public int Interface
+    {
+        get
+        {
+            var m = System.Text.RegularExpressions.Regex.Match(Path, @"[&#]mi_([0-9a-fA-F]{2})");
+            return m.Success ? Convert.ToInt32(m.Groups[1].Value, 16) : -1;
+        }
+    }
+
+    // True when the interface is the given one, or when the system does not tell.
+    public bool OnInterface(int number) => Interface < 0 || Interface == number;
+
+    // Input reports without a report ID start with a 0 byte in HidSharp's buffers; hidapi-based projects
+    // (HeadsetControl, rivalcfg) strip it, so their byte offsets apply to the stripped buffer.
+    public byte[] Strip(byte[] raw) =>
+        raw.Length > 0 && raw[0] == 0 && !Inputs.Any(i => i.Id != 0) ? raw[1..] : raw;
     public bool HasInput(byte id) => Inputs.Any(r => r.Id == id);
     public bool HasOutput(byte id) => Outputs.Any(r => r.Id == id);
 
@@ -80,9 +101,13 @@ public sealed class HidInventory
         try
         {
             ReportDescriptor rd = d.GetReportDescriptor();
+            c.Descriptor = rd;
             foreach (DeviceItem item in rd.DeviceItems)
                 foreach (uint usage in item.Usages.GetAllValues())
+                {
                     c.UsagePages.Add((ushort)(usage >> 16));
+                    c.Usages.Add(usage);
+                }
             foreach (Report r in rd.InputReports) c.Inputs.Add((r.ReportID, r.Length));
             foreach (Report r in rd.OutputReports) c.Outputs.Add((r.ReportID, r.Length));
             foreach (Report r in rd.FeatureReports) c.Features.Add((r.ReportID, r.Length));
@@ -109,8 +134,10 @@ public static class HidIo
 
     public static byte[]? Exchange(HidStream s, HidCollection c, byte[] request, int timeoutMs, Func<byte[], bool> match)
     {
-        var buf = new byte[Math.Max(request.Length, c.OutputLength(request[0]))];
-        Array.Copy(request, buf, request.Length);
+        // Windows wants exactly the collection's output length; elsewhere the request is padded to its report's length.
+        int len = OperatingSystem.IsWindows() && c.MaxOut > 0 ? c.MaxOut : Math.Max(request.Length, c.OutputLength(request[0]));
+        var buf = new byte[len];
+        Array.Copy(request, buf, Math.Min(request.Length, len));
         s.WriteTimeout = 1000;
         s.Write(buf);
 
